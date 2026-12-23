@@ -1,0 +1,184 @@
+@import "tailwindcss";
+
+:root {
+  --navy: #0c4282;
+  --navy-deep: #083066;
+  --navy-card: #14529a;
+  --line: rgba(186, 214, 255, 0.28);
+  --text: #ffffff;
+  --muted: #d5e4f7;
+  --brand: #0d75fd;
+  --brand-soft: #d6e8ff;
+}
+
+@theme inline {
+  --color-background: var(--navy);
+  --color-foreground: var(--text);
+  --color-navy: var(--navy);
+  --color-navy-deep: var(--navy-deep);
+  --color-navy-card: var(--navy-card);
+  --color-brand: var(--brand);
+  --color-brand-soft: var(--brand-soft);
+  --color-muted: var(--muted);
+  --font-sans: var(--font-body);
+  --font-display: var(--font-display);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  background: var(--navy);
+}
+
+body {
+  margin: 0;
+  min-height: 100%;
+  background:
+    radial-gradient(1100px 480px at 85% -8%, rgba(13, 117, 253, 0.28), transparent 58%),
+    radial-gradient(800px 380px at 0% 18%, rgba(8, 48, 102, 0.55), transparent 52%),
+    var(--navy);
+  color: var(--text);
+  font-family: var(--font-body), "Segoe UI", sans-serif;
+}
+
+::selection {
+  background: rgba(13, 117, 253, 0.45);
+  color: white;
+}
+
+a {
+  color: inherit;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+.font-display {
+  font-family: var(--font-display), var(--font-body), sans-serif;
+}
+
+.shell {
+  width: min(1120px, calc(100% - 2rem));
+  margin-inline: auto;
+}
+
+.metal-card {
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.08), transparent 32%),
+    var(--navy-card);
+  border: 1px solid var(--line);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    0 18px 40px rgba(4, 24, 56, 0.28);
+}
+
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  white-space: nowrap;
+  min-height: 2.85rem;
+  padding: 0.7rem 1.15rem;
+  border: 0;
+  border-radius: 999px;
+  background: var(--brand);
+  color: #ffffff;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  text-decoration: none;
+  cursor: pointer;
+  box-shadow: 0 10px 24px rgba(13, 117, 253, 0.35);
+}
+
+.btn-primary:hover {
+  filter: brightness(1.08);
+}
+
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
+  min-height: 2.85rem;
+  padding: 0.7rem 1.15rem;
+  border-radius: 999px;
+  border: 1px solid rgba(197, 215, 242, 0.45);
+  background: rgba(8, 48, 102, 0.55);
+  color: #ffffff;
+  font-weight: 650;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.btn-secondary:hover {
+  border-color: var(--brand);
+}
+
+.field {
+  width: 100%;
+  min-height: 2.85rem;
+  border-radius: 0.85rem;
+  border: 1px solid rgba(197, 215, 242, 0.35);
+  background: var(--navy-deep);
+  color: white;
+  padding: 0.7rem 0.85rem;
+}
+
+.field:focus {
+  outline: 2px solid var(--brand);
+  outline-offset: 1px;
+}
+
+.section-kicker {
+  color: var(--brand-soft);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.hairline {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(13, 117, 253, 0.7), transparent);
+}
+
+.text-muted {
+  color: var(--muted);
+}
+
+.chat-choice {
+  width: 100%;
+  border-radius: 0.9rem;
+  border: 1px solid rgba(214, 232, 255, 0.28);
+  background: rgba(12, 66, 130, 0.9);
+  color: white;
+  padding: 0.7rem 0.85rem;
+  text-align: left;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.chat-choice:hover {
+  border-color: var(--brand);
+}
+
+/* Keep utility display classes able to hide these buttons on small screens. */
+.btn-primary.hidden,
+.btn-secondary.hidden {
+  display: none;
+}
+
+@media (min-width: 640px) {
+  .btn-primary.sm\:inline-flex,
+  .btn-secondary.sm\:inline-flex {
+    display: inline-flex;
+  }
+}
